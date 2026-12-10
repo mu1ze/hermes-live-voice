@@ -184,6 +184,11 @@ are the Hermes dashboard's own (`fastapi`, `httpx`); the desktop half has no bui
 Live Voice implementation and the protocol documentation are included here for reference and
 integration work.
 
+Named profiles are discovered under the Hermes root's `profiles/` directory:
+`~/.hermes/profiles/` by default, or under a custom `HERMES_HOME`. When
+`HERMES_HOME` points to a profile in `profiles/`, its sibling profiles remain
+available.
+
 ## Changelog
 
 - **0.2.7** — Bot picker and error banner fixes reported by @guruor. A Codex upstream error that merely quotes a 404 is shown as-is instead of "backend not loaded" ([#22](https://github.com/Synero/hermes-live-voice/issues/22)). Bots whose profile does not enable `talk-desktop` are hidden from the picker (and listed as hidden), auto mode falls back to the main bot for them, and "Plugin not found" explains the per-profile fix ([#23](https://github.com/Synero/hermes-live-voice/issues/23)). A bot picked by hand now stays picked across window switches and reloads; auto mode still follows the focused window ([#24](https://github.com/Synero/hermes-live-voice/issues/24)).
