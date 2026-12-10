@@ -290,8 +290,8 @@ def test_german_catalog_covers_all_static_translation_calls():
 
 
 def _backend_hint_js(src: str) -> str:
-    """The self-contained backendHint block (EN/tr + regex + function), runnable in node."""
-    start = src.index("const EN = ")
+    """The self-contained backendHint block (LANGUAGE/EN/DE/tr + regex + function), runnable in node."""
+    start = src.index("const LANGUAGE = ")
     body_start = src.index("const backendHint = ")
     end = src.index("\n}\n", body_start) + 3
     tr_end = src.index("\n", src.index("const tr = ")) + 1

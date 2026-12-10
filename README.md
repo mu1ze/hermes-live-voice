@@ -1,5 +1,22 @@
 # Live Voice for Hermes Desktop 🎙️
 
+> **Fork of [Synero/hermes-live-voice](https://github.com/Synero/hermes-live-voice)** maintained by
+> [@mu1ze](https://github.com/mu1ze). It tracks upstream `main` and carries these open upstream PRs:
+> #25 (bot picker pin, per-profile gate, 404 banner), #31 (silent playback on empty `streams[]`),
+> #32 (voice kept per engine), #35 (`HERMES_HOME` profile resolution).
+>
+> Install / update from this fork:
+>
+> ```bash
+> hermes plugins install mu1ze/hermes-live-voice --enable     # first install
+> hermes plugins install mu1ze/hermes-live-voice --force      # pull the latest fork main
+> ```
+>
+> **Hermes Desktop 1.0:** the desktop half of a package install ships **off**. Turn on
+> **Live Voice** in *Capabilities → Plugins* (or ⌘K → "Reload desktop plugins"
+> afterwards); the mic button then appears next to `+` in the composer.
+
+
 Native **full-duplex voice** for [Hermes](https://github.com/NousResearch/hermes-agent) — talk to your
 bots from Hermes Desktop with real-time audio, live transcript, voice tool calls and task delegation.
 

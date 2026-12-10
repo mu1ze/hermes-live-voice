@@ -121,6 +121,9 @@ const LANGUAGE = (() => {
 })()
 const EN = LANGUAGE === 'en'
 const DE = {
+  'Tap to enable audio': 'Tippen, um Audio zu aktivieren',
+  'This bot does not have Live Voice enabled in its Hermes profile. Enable it there (HERMES_HOME=~/.hermes/profiles/<bot> hermes plugins install hermes-live-voice && hermes plugins enable talk-desktop) or pick another bot.': 'Für diesen Bot ist Live Voice in seinem Hermes-Profil nicht aktiviert. Aktiviere es dort (HERMES_HOME=~/.hermes/profiles/<bot> hermes plugins install hermes-live-voice && hermes plugins enable talk-desktop) oder wähle einen anderen Bot.',
+  'Without Live Voice in their profile (hidden): ': 'Ohne Live Voice im Profil (ausgeblendet): ',
   'Weekly': 'Woche',
   'The language label describes the voice’s regional focus, not its only supported language.': 'Die Sprachangabe beschreibt die regionale Ausrichtung der Stimme, nicht ihre einzige unterstützte Sprache.',
   'The sign-in code expired before approval.': 'Der Anmeldecode ist vor der Bestätigung abgelaufen.',

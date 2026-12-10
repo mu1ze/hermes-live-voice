@@ -122,10 +122,14 @@ def test_profile_resolution_uses_hermes_root(tmp_path, home_kind):
     target = tmp_path / "linked-bot"
     target.mkdir()
     (target / "SOUL.md").write_text("# Linked", encoding="utf-8")
+    # Bots are only offered when talk-desktop is enabled in their own profile (#23).
+    for bot_home in (zoe, target):
+        (bot_home / "config.yaml").write_text("plugins:\n  enabled: [talk-desktop]\n", encoding="utf-8")
     (profiles / "linked").symlink_to(target, target_is_directory=True)
     (profiles / "no-soul").mkdir()
 
-    env = dict(os.environ, HOME=str(user_home), PYTHONPATH="")
+    import yaml  # the per-profile gate reads config.yaml; expose only PyYAML to the -S child
+    env = dict(os.environ, HOME=str(user_home), PYTHONPATH=str(Path(yaml.__file__).parent.parent))
     env.pop("HERMES_HOME", None)
     if home_kind == "custom":
         env["HERMES_HOME"] = str(root)
