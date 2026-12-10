@@ -8,9 +8,12 @@
 > Install / update from this fork:
 >
 > ```bash
-> hermes plugins install mu1ze/hermes-live-voice --enable     # first install
-> hermes plugins install mu1ze/hermes-live-voice --force      # pull the latest fork main
+> # installs are pinned, so pass the commit you want (here: latest fork main)
+> hermes plugins install mu1ze/hermes-live-voice --force --enable \
+>   --ref "$(git ls-remote https://github.com/mu1ze/hermes-live-voice main | cut -f1)"
 > ```
+>
+> Pull upstream changes into the fork: `git fetch upstream && git merge upstream/main && git push`.
 >
 > **Hermes Desktop 1.0:** the desktop half of a package install ships **off**. Turn on
 > **Live Voice** in *Capabilities → Plugins* (or ⌘K → "Reload desktop plugins"
